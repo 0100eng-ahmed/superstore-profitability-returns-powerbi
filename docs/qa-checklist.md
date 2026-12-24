@@ -5,10 +5,10 @@
 | Phase 1 project opens / refreshes without errors | PASS (reported by user) |
 | Report JSON against Microsoft PBIR schemas | STATICALLY CHECKED, 81 files valid |
 | Desktop visuals do not overlap, stay on canvas | STATICALLY CHECKED |
-| Report pages open and render | NOT TESTED |
-| HTML Content KPI strips | NOT TESTED |
+| Overview renders | VISUALLY VERIFIED; other pages NOT TESTED |
+| HTML Content KPI strips (Overview) | VISUALLY VERIFIED (user screenshot) |
 | New DAX measures | NOT TESTED |
-| Reference totals match Power BI | NOT TESTED |
+| Overview unfiltered totals match reference | PASS (user screenshot) |
 | Slicers and synced slicers | NOT TESTED |
 | Cross-filtering | NOT TESTED |
 | Mobile layout | NOT TESTED |
