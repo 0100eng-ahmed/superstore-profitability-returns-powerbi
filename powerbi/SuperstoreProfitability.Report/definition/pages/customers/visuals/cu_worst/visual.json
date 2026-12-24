@@ -137,7 +137,8 @@
                 }
               },
               "queryRef": "Product.Product Name",
-              "nativeQueryRef": "Product Name"
+              "nativeQueryRef": "Product Name",
+              "displayName": "Product"
             },
             {
               "field": {
@@ -151,7 +152,8 @@
                 }
               },
               "queryRef": "Orders.Total Profit",
-              "nativeQueryRef": "Total Profit"
+              "nativeQueryRef": "Total Profit",
+              "displayName": "Profit"
             }
           ]
         }
@@ -173,6 +175,84 @@
           }
         ]
       }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "255D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Product.Product Name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "70D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Orders.Total Profit"
+          }
+        }
+      ]
     }
   }
 }

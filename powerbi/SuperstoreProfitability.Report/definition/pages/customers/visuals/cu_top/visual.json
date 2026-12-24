@@ -137,7 +137,8 @@
                 }
               },
               "queryRef": "Customer.Customer Name",
-              "nativeQueryRef": "Customer Name"
+              "nativeQueryRef": "Customer Name",
+              "displayName": "Customer"
             },
             {
               "field": {
@@ -151,7 +152,8 @@
                 }
               },
               "queryRef": "Orders.Total Sales",
-              "nativeQueryRef": "Total Sales"
+              "nativeQueryRef": "Total Sales",
+              "displayName": "Sales"
             },
             {
               "field": {
@@ -165,7 +167,8 @@
                 }
               },
               "queryRef": "Orders.Total Profit",
-              "nativeQueryRef": "Total Profit"
+              "nativeQueryRef": "Total Profit",
+              "displayName": "Profit"
             },
             {
               "field": {
@@ -179,7 +182,8 @@
                 }
               },
               "queryRef": "Orders.Order Count",
-              "nativeQueryRef": "Order Count"
+              "nativeQueryRef": "Order Count",
+              "displayName": "Orders"
             }
           ]
         }
@@ -201,6 +205,112 @@
           }
         ]
       }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "230D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Customer.Customer Name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Orders.Total Sales"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Orders.Total Profit"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "65D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Orders.Order Count"
+          }
+        }
+      ]
     }
   }
 }

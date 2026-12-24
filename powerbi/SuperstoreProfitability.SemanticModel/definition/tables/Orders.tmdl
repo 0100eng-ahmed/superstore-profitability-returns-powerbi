@@ -186,6 +186,7 @@ table Orders
 		dataType: double
 		summarizeBy: none
 		sourceColumn: Discount
+		formatString: 0%
 
 	column Profit
 		dataType: double

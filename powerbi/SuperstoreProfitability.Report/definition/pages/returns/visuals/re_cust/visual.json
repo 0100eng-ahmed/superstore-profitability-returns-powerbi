@@ -137,7 +137,8 @@
                 }
               },
               "queryRef": "Customer.Customer Name",
-              "nativeQueryRef": "Customer Name"
+              "nativeQueryRef": "Customer Name",
+              "displayName": "Customer"
             },
             {
               "field": {
@@ -151,7 +152,8 @@
                 }
               },
               "queryRef": "Orders.Returned Orders",
-              "nativeQueryRef": "Returned Orders"
+              "nativeQueryRef": "Returned Orders",
+              "displayName": "Orders"
             },
             {
               "field": {
@@ -165,7 +167,8 @@
                 }
               },
               "queryRef": "Orders.Returned Sales",
-              "nativeQueryRef": "Returned Sales"
+              "nativeQueryRef": "Returned Sales",
+              "displayName": "Returned sales"
             }
           ]
         }
@@ -187,6 +190,98 @@
           }
         ]
       }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "180D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Customer.Customer Name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "60D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Orders.Returned Orders"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Orders.Returned Sales"
+          }
+        }
+      ]
     }
   }
 }
