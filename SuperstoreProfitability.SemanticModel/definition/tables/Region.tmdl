@@ -1,0 +1,24 @@
+table Region
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Region
+		isKey
+
+	column Person
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Person
+
+	partition Region = m
+		mode: import
+		source =
+				let
+				    Source = fnWorkbook(),
+				    Sheet = Source{[Item="People",Kind="Sheet"]}[Data],
+				    Headers = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Kept = Table.SelectRows(Headers, each [Region] <> null),
+				    Result = Table.TransformColumnTypes(Kept, {{"Person", type text}, {"Region", type text}})
+				in
+				    Result

@@ -1,0 +1,23 @@
+table Returns
+	isHidden
+
+	column 'Order ID'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Order ID
+
+	column Returned
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Returned
+
+	partition Returns = m
+		mode: import
+		source =
+				let
+				    Source = fnWorkbook(),
+				    Sheet = Source{[Item="Return",Kind="Sheet"]}[Data],
+				    Headers = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Result = Table.TransformColumnTypes(Headers, {{"Returned", type text}, {"Order ID", type text}})
+				in
+				    Result

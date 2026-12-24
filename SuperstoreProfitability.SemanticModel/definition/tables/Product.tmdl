@@ -1,0 +1,37 @@
+table Product
+
+	column 'Product ID'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Product ID
+		isKey
+
+	column Category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Category
+
+	column 'Sub-Category'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Sub-Category
+
+	column 'Product Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Product Name
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = fnWorkbook(),
+				    Sheet = Source{[Item="Orders",Kind="Sheet"]}[Data],
+				    Headers = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Cols = Table.SelectColumns(Headers, {"Product ID", "Category", "Sub-Category", "Product Name", "Row ID"}),
+				    // 32 Product IDs carry more than one name: keep the name on the lowest Row ID.
+				    Grouped = Table.Group(Cols, {"Product ID"}, {{"First", each Table.Min(_, "Row ID")}}),
+				    Expanded = Table.ExpandRecordColumn(Grouped, "First", {"Category", "Sub-Category", "Product Name"}),
+				    Result = Table.TransformColumnTypes(Expanded, {{"Product ID", type text}, {"Category", type text}, {"Sub-Category", type text}, {"Product Name", type text}})
+				in
+				    Result

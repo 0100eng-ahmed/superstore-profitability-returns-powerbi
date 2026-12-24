@@ -1,0 +1,29 @@
+table Customer
+
+	column 'Customer ID'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Customer ID
+		isKey
+
+	column 'Customer Name'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+	column Segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Segment
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = fnWorkbook(),
+				    Sheet = Source{[Item="Orders",Kind="Sheet"]}[Data],
+				    Headers = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Cols = Table.SelectColumns(Headers, {"Customer ID", "Customer Name", "Segment"}),
+				    Result = Table.TransformColumnTypes(Table.Distinct(Cols, {"Customer ID"}), {{"Customer ID", type text}, {"Customer Name", type text}, {"Segment", type text}})
+				in
+				    Result

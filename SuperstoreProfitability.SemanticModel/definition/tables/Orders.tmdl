@@ -1,0 +1,224 @@
+table Orders
+
+	/// Sum of line sales, after discount as supplied. Currency assumed USD.
+	measure 'Total Sales' = SUM(Orders[Sales])
+		formatString: \$#,0;-\$#,0
+		displayFolder: 01 Base
+
+	/// Sum of line profit; can be negative.
+	measure 'Total Profit' = SUM(Orders[Profit])
+		formatString: \$#,0;-\$#,0
+		displayFolder: 01 Base
+
+	/// Units ordered.
+	measure 'Total Quantity' = SUM(Orders[Quantity])
+		formatString: #,0
+		displayFolder: 01 Base
+
+	/// Distinct orders.
+	measure 'Order Count' = DISTINCTCOUNT(Orders[Order ID])
+		formatString: #,0
+		displayFolder: 01 Base
+
+	/// Distinct customers who ordered.
+	measure 'Customer Count' = DISTINCTCOUNT(Orders[Customer ID])
+		formatString: #,0
+		displayFolder: 01 Base
+
+	/// Weighted margin: total profit over total sales.
+	measure 'Profit Margin %' = DIVIDE([Total Profit], [Total Sales])
+		formatString: 0.0%
+		displayFolder: 02 Profitability
+
+	/// Sales per distinct order.
+	measure 'Average Order Value' = DIVIDE([Total Sales], [Order Count])
+		formatString: \$#,0;-\$#,0
+		displayFolder: 02 Profitability
+
+	/// Order lines with negative profit.
+	measure 'Loss Lines' = COALESCE(CALCULATE(COUNTROWS(Orders), KEEPFILTERS(Orders[Profit] < 0)), 0)
+		formatString: #,0
+		displayFolder: 02 Profitability
+
+	/// Total profit of loss-making lines (negative).
+	measure 'Loss Amount' = CALCULATE([Total Profit], KEEPFILTERS(Orders[Profit] < 0))
+		formatString: \$#,0;-\$#,0
+		displayFolder: 02 Profitability
+
+	/// Simple average of line discount rates; not sales weighted.
+	measure 'Average Line Discount %' = AVERAGE(Orders[Discount])
+		formatString: 0.0%
+		displayFolder: 02 Profitability
+
+	/// Distinct returned orders.
+	measure 'Returned Orders' = COALESCE(CALCULATE([Order Count], KEEPFILTERS(Orders[Return Status] = "Returned")), 0)
+		formatString: #,0
+		displayFolder: 03 Returns
+
+	/// Returned orders over all orders.
+	measure 'Return Rate %' = DIVIDE([Returned Orders], [Order Count])
+		formatString: 0.0%
+		displayFolder: 03 Returns
+
+	/// Sales on returned orders. The source flags whole orders only.
+	measure 'Returned Sales' = CALCULATE([Total Sales], KEEPFILTERS(Orders[Return Status] = "Returned"))
+		formatString: \$#,0;-\$#,0
+		displayFolder: 03 Returns
+
+	/// Average days from order to ship, per order line.
+	measure 'Average Ship Days' = AVERAGE(Orders[Ship Days])
+		formatString: 0.0
+		displayFolder: 04 Shipping
+
+	/// Sales in the same period one year earlier.
+	measure 'Sales PY' = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Date'[Date]))
+		formatString: \$#,0;-\$#,0
+		displayFolder: 05 Time
+
+	/// Year over year sales change.
+	measure 'Sales YoY %' = IF(NOT ISBLANK([Sales PY]), DIVIDE([Total Sales] - [Sales PY], [Sales PY]))
+		formatString: 0.0%
+		displayFolder: 05 Time
+
+	column 'Row ID'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Row ID
+		isHidden
+		isKey
+
+	column 'Order ID'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Order ID
+
+	column 'Order Date'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Order Date
+		formatString: yyyy-mm-dd
+		isHidden
+
+	column 'Ship Date'
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Ship Date
+		formatString: yyyy-mm-dd
+
+	column 'Ship Mode'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Ship Mode
+
+	column 'Customer ID'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Customer ID
+		isHidden
+
+	column State
+		dataType: string
+		summarizeBy: none
+		sourceColumn: State
+		dataCategory: StateOrProvince
+
+	column 'Postal Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Postal Code
+		dataCategory: PostalCode
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Region
+		isHidden
+
+	column 'Product ID'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Product ID
+		isHidden
+
+	column Sales
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Sales
+		isHidden
+
+	column Quantity
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Quantity
+		isHidden
+
+	column Discount
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Discount
+
+	column Profit
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Profit
+		isHidden
+
+	column City
+		dataType: string
+		summarizeBy: none
+		sourceColumn: City
+		dataCategory: City
+
+	column Country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Country
+		dataCategory: Country
+
+	column 'Ship Days'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Ship Days
+
+	column 'Return Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Return Status
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Source = fnWorkbook(),
+				    Sheet = Source{[Item="Orders",Kind="Sheet"]}[Data],
+				    Headers = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Row ID", Int64.Type}, {"Order ID", type text}, {"Order Date", type date}, {"Ship Date", type text}, {"Ship Mode", type text}, {"Customer ID", type text}, {"Location", type text}, {"State", type text}, {"Postal Code", type text}, {"Region", type text}, {"Product ID", type text}, {"Sales", type number}, {"Quantity", Int64.Type}, {"Discount", type number}, {"Profit", type number}}, "en-US"),
+				    // Ship Date is stored as M & "0" & D & "0" & YYYY. Keep the only reading that falls 0-7 days after the order.
+				    ShipParsed = Table.AddColumn(Typed, "ShipDateParsed", (r) =>
+				        let
+				            s = r[Ship Date],
+				            y = Number.FromText(Text.End(s, 4)),
+				            head = Text.Start(s, Text.Length(s) - 5),
+				            candidates = List.Transform({1..12}, (m) =>
+				                let
+				                    p = Text.From(m) & "0",
+				                    rest = if Text.StartsWith(head, p) then Text.Range(head, Text.Length(p)) else "",
+				                    d = try Number.FromText(rest) otherwise null,
+				                    dt = if d <> null and Text.From(d) = rest then (try #date(y, m, d) otherwise null) else null,
+				                    lag = if dt = null then null else Duration.Days(dt - r[Order Date])
+				                in
+				                    if lag <> null and lag >= 0 and lag <= 7 then dt else null),
+				            valid = List.RemoveNulls(candidates)
+				        in
+				            if List.Count(valid) = 1 then valid{0} else error "Ship Date cannot be decoded: " & s, type date),
+				    Removed = Table.RemoveColumns(ShipParsed, {"Ship Date", "Customer Name", "Segment", "Category", "Sub-Category", "Product Name"}),
+				    Renamed = Table.RenameColumns(Removed, {{"ShipDateParsed", "Ship Date"}}),
+				    City = Table.AddColumn(Renamed, "City", each Text.AfterDelimiter([Location], ","), type text),
+				    Country = Table.AddColumn(City, "Country", each Text.BeforeDelimiter([Location], ","), type text),
+				    Zip = Table.TransformColumns(Country, {{"Postal Code", each Text.PadStart(_, 5, "0"), type text}}),
+				    ShipDays = Table.AddColumn(Zip, "Ship Days", each Duration.Days([Ship Date] - [Order Date]), Int64.Type),
+				    Joined = Table.NestedJoin(ShipDays, {"Order ID"}, Returns, {"Order ID"}, "R", JoinKind.LeftOuter),
+				    Flag = Table.AddColumn(Joined, "Return Status", each if Table.IsEmpty([R]) then "Not returned" else "Returned", type text),
+				    Result = Table.RemoveColumns(Flag, {"R", "Location"})
+				in
+				    Result

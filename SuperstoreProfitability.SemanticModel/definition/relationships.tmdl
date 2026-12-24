@@ -1,0 +1,16 @@
+relationship Orders_Date
+	fromColumn: Orders.'Order Date'
+	toColumn: Date.Date
+
+relationship Orders_Customer
+	fromColumn: Orders.'Customer ID'
+	toColumn: Customer.'Customer ID'
+
+relationship Orders_Product
+	fromColumn: Orders.'Product ID'
+	toColumn: Product.'Product ID'
+
+relationship Orders_Region
+	fromColumn: Orders.Region
+	toColumn: Region.Region
+

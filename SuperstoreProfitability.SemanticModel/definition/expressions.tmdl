@@ -1,0 +1,11 @@
+expression pSourceFolder = "C:\Users\aa\Downloads\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression pSourceFileName = "1- Raw Data - Business Data Set.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+expression fnWorkbook =
+		() =>
+		let
+		    Path = pSourceFolder & pSourceFileName,
+		    Book = try Excel.Workbook(File.Contents(Path), null, true) otherwise error "Cannot open workbook: " & Path
+		in
+		    Book
