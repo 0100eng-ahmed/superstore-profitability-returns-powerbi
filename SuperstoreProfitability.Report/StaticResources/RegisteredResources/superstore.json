@@ -1,0 +1,14 @@
+{
+  "name": "superstore",
+  "dataColors": [
+    "#0072B2",
+    "#E69F00",
+    "#00795C",
+    "#CC79A7",
+    "#56B4E9",
+    "#D55E00"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0F172A",
+  "tableAccent": "#0072B2"
+}

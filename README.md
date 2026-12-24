@@ -1,6 +1,8 @@
 # Superstore Profitability & Returns (Power BI, PBIP)
 
-US retail order lines, 2014-2017. **Status: PARTIAL.** Semantic model and DAX drafted; report pages not built; nothing opened in Power BI Desktop yet.
+US retail order lines, 2014-2017. **Status: PARTIAL.** Model refreshes without errors (user reported). Three report pages are built but not yet tested in Power BI Desktop. See [QA checklist](docs/qa-checklist.md), [design](docs/report-design.md), [DAX library](docs/dax-library.md).
+
+[Download the project (ZIP)](https://github.com/0100eng-ahmed/superstore-profitability-returns-powerbi/archive/refs/heads/report-pages.zip)
 
 ## Open
 1. Put `1- Raw Data - Business Data Set.xlsx` in `C:\Users\aa\Downloads\`.
@@ -36,3 +38,9 @@ The path is machine specific (parameters `pSourceFolder`, `pSourceFileName`). Th
 | Average Ship Days | 3.96 |
 
 Currency is assumed to be USD.
+
+## Findings (computed from the workbook)
+- Furniture: 742K sales at 2.5% margin; Office Supplies and Technology are about 17%.
+- Tables (-17.7K), Bookcases (-3.5K) and Supplies (-1.2K) lose money.
+- Every discount level of 30% or more has negative total profit.
+- Central has the lowest regional margin (7.9%); West the highest (14.9%).
