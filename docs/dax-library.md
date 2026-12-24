@@ -142,3 +142,24 @@ Folder: 99 HTML. KPI strip, Returns and Shipping page.
 "<div style='display:flex;gap:10px;font-family:Segoe UI,sans-serif'>" & "<div style='flex:1;background:#fff;border:1px solid #E2E8F0;border-left:4px solid #B3261E;border-radius:12px;padding:10px 14px;min-width:0'><div style='font-size:11px;color:#64748B;text-transform:uppercase;letter-spacing:.5px'>Returned orders</div><div style='font-size:26px;font-weight:700;color:#0F172A;white-space:nowrap'>" & IF(ISBLANK([Returned Orders]), "–", FORMAT([Returned Orders], "#,0")) & "</div></div>" & "<div style='flex:1;background:#fff;border:1px solid #E2E8F0;border-left:4px solid #B3261E;border-radius:12px;padding:10px 14px;min-width:0'><div style='font-size:11px;color:#64748B;text-transform:uppercase;letter-spacing:.5px'>Return rate</div><div style='font-size:26px;font-weight:700;color:#0F172A;white-space:nowrap'>" & IF(ISBLANK([Return Rate %]), "–", FORMAT([Return Rate %], "0.0%")) & "</div></div>" & "<div style='flex:1;background:#fff;border:1px solid #E2E8F0;border-left:4px solid #B3261E;border-radius:12px;padding:10px 14px;min-width:0'><div style='font-size:11px;color:#64748B;text-transform:uppercase;letter-spacing:.5px'>Returned sales</div><div style='font-size:26px;font-weight:700;color:#0F172A;white-space:nowrap'>" & IF(ISBLANK([Returned Sales]), "–", FORMAT([Returned Sales], "$#,0")) & "</div></div>" & "<div style='flex:1;background:#fff;border:1px solid #E2E8F0;border-left:4px solid #0072B2;border-radius:12px;padding:10px 14px;min-width:0'><div style='font-size:11px;color:#64748B;text-transform:uppercase;letter-spacing:.5px'>Avg ship days</div><div style='font-size:26px;font-weight:700;color:#0F172A;white-space:nowrap'>" & IF(ISBLANK([Average Ship Days]), "–", FORMAT([Average Ship Days], "0.0")) & "</div></div>" & "<div style='flex:1;background:#fff;border:1px solid #E2E8F0;border-left:4px solid #0072B2;border-radius:12px;padding:10px 14px;min-width:0'><div style='font-size:11px;color:#64748B;text-transform:uppercase;letter-spacing:.5px'>Customers</div><div style='font-size:26px;font-weight:700;color:#0F172A;white-space:nowrap'>" & IF(ISBLANK([Customer Count]), "–", FORMAT([Customer Count], "#,0")) & "</div></div>" & "</div>"
 ```
 
+## Sales per Customer
+Folder: 06 Customers. Sales over distinct customers.
+
+```dax
+DIVIDE([Total Sales], [Customer Count])
+```
+
+## Orders per Customer
+Folder: 06 Customers. Distinct orders over distinct customers.
+
+```dax
+DIVIDE([Order Count], [Customer Count])
+```
+
+## HTML KPI Customers
+Folder: 99 HTML. KPI strip, Customers page.
+
+```dax
+"<div style='display:flex;gap:10px;font-family:Segoe UI,sans-serif'>" & "<div style='flex:1;background:#fff;border:1px solid #E2E8F0;border-left:4px solid #0072B2;border-radius:12px;padding:10px 14px;min-width:0'><div style='font-size:11px;color:#64748B;text-transform:uppercase;letter-spacing:.5px'>Customers</div><div style='font-size:26px;font-weight:700;color:#0F172A;white-space:nowrap'>" & IF(ISBLANK([Customer Count]), "–", FORMAT([Customer Count], "#,0")) & "</div></div>" & "<div style='flex:1;background:#fff;border:1px solid #E2E8F0;border-left:4px solid #0072B2;border-radius:12px;padding:10px 14px;min-width:0'><div style='font-size:11px;color:#64748B;text-transform:uppercase;letter-spacing:.5px'>Sales per customer</div><div style='font-size:26px;font-weight:700;color:#0F172A;white-space:nowrap'>" & IF(ISBLANK([Sales per Customer]), "–", FORMAT([Sales per Customer], "$#,0")) & "</div></div>" & "<div style='flex:1;background:#fff;border:1px solid #E2E8F0;border-left:4px solid #0072B2;border-radius:12px;padding:10px 14px;min-width:0'><div style='font-size:11px;color:#64748B;text-transform:uppercase;letter-spacing:.5px'>Orders per customer</div><div style='font-size:26px;font-weight:700;color:#0F172A;white-space:nowrap'>" & IF(ISBLANK([Orders per Customer]), "–", FORMAT([Orders per Customer], "0.00")) & "</div></div>" & "<div style='flex:1;background:#fff;border:1px solid #E2E8F0;border-left:4px solid #00795C;border-radius:12px;padding:10px 14px;min-width:0'><div style='font-size:11px;color:#64748B;text-transform:uppercase;letter-spacing:.5px'>Profit</div><div style='font-size:26px;font-weight:700;color:#0F172A;white-space:nowrap'>" & IF(ISBLANK([Total Profit]), "–", FORMAT([Total Profit], "$#,0")) & "</div></div>" & "<div style='flex:1;background:#fff;border:1px solid #E2E8F0;border-left:4px solid #00795C;border-radius:12px;padding:10px 14px;min-width:0'><div style='font-size:11px;color:#64748B;text-transform:uppercase;letter-spacing:.5px'>Profit margin</div><div style='font-size:26px;font-weight:700;color:#0F172A;white-space:nowrap'>" & IF(ISBLANK([Profit Margin %]), "–", FORMAT([Profit Margin %], "0.0%")) & "</div></div>" & "</div>"
+```
+

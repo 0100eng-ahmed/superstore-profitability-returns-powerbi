@@ -1,6 +1,6 @@
 # Superstore Profitability & Returns (Power BI, PBIP)
 
-US retail order lines, 2014-2017. **Status: PARTIAL.** Model refreshes without errors (user reported). Three report pages are built but not yet tested in Power BI Desktop. See [QA checklist](docs/qa-checklist.md), [design](docs/report-design.md), [DAX library](docs/dax-library.md).
+US retail order lines, 2014-2017. **Status: PARTIAL.** Model refreshes without errors (user reported). A welcome page and four report pages are built; the new pages are not yet tested in Power BI Desktop. See [QA checklist](docs/qa-checklist.md), [design](docs/report-design.md), [DAX library](docs/dax-library.md).
 
 [Download the project (ZIP)](https://github.com/0100eng-ahmed/superstore-profitability-returns-powerbi/archive/refs/heads/report-pages.zip)
 
