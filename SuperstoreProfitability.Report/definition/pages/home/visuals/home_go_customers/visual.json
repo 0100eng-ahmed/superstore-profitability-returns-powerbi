@@ -101,7 +101,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Customers'"
+                  "Value": "'Customers & Products'"
                 }
               }
             },

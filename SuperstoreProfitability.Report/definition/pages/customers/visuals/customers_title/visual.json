@@ -97,7 +97,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Customers",
+                    "value": "Customers & Products",
                     "textStyle": {
                       "fontSize": 18,
                       "color": "#0F172A",
@@ -109,7 +109,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Who buys, and who is profitable?",
+                    "value": "Who buys, what sells and what loses money?",
                     "textStyle": {
                       "fontSize": 10,
                       "color": "#64748B",

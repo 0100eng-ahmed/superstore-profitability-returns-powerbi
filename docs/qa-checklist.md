@@ -17,7 +17,7 @@
 ## Navigation (native page navigator on every page)
 | From | To | Result |
 |---|---|---|
-| Any report page | Home, Overview, Profitability, Returns & Shipping, Customers | NOT TESTED |
+| Any report page | Home, Overview, Profitability, Returns & Shipping, Customers & Products | NOT TESTED |
 | Home | four page buttons, LinkedIn link | NOT TESTED |
 
 Slicer selections are expected to persist across pages (synced).

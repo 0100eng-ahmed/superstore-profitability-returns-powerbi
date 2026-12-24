@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
-  "name": "cu_loss",
+  "name": "cu_worst",
   "position": {
-    "x": 736,
-    "y": 456,
-    "z": 11000,
-    "width": 532,
-    "height": 256,
-    "tabOrder": 11000
+    "x": 904,
+    "y": 190,
+    "z": 10000,
+    "width": 364,
+    "height": 258,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "tableEx",
@@ -88,7 +88,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Customers, lowest profit first'"
+                  "Value": "'Products, lowest profit first'"
                 }
               }
             },
@@ -130,28 +130,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Customer"
+                      "Entity": "Product"
                     }
                   },
-                  "Property": "Customer Name"
+                  "Property": "Product Name"
                 }
               },
-              "queryRef": "Customer.Customer Name",
-              "nativeQueryRef": "Customer Name"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Orders"
-                    }
-                  },
-                  "Property": "Total Sales"
-                }
-              },
-              "queryRef": "Orders.Total Sales",
-              "nativeQueryRef": "Total Sales"
+              "queryRef": "Product.Product Name",
+              "nativeQueryRef": "Product Name"
             },
             {
               "field": {
@@ -166,20 +152,6 @@
               },
               "queryRef": "Orders.Total Profit",
               "nativeQueryRef": "Total Profit"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Orders"
-                    }
-                  },
-                  "Property": "Profit Margin %"
-                }
-              },
-              "queryRef": "Orders.Profit Margin %",
-              "nativeQueryRef": "Profit Margin %"
             }
           ]
         }

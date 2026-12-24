@@ -7,7 +7,7 @@ Design direction from four supply-chain dashboard references (layout and style o
 | Overview | How are sales and profit doing? | KPI strip, monthly trend, segment donut, category, region, managers |
 | Profitability | Where do we lose money? | Sub-category, discount level, scatter, state table |
 | Returns & Shipping | What comes back, how fast do we ship? | Return rate by region/category, ship days, returned sales, customers |
-| Customers | Who buys, and who is profitable? | KPI strip, segment profit and order value, customer tables |
+| Customers & Products | Who buys, what sells, what loses money? | KPI strip, segment profit, category sales, customer and product tables |
 | Home | Entry page | Title, LinkedIn link, four page buttons |
 
 Differences from the references: no map, no icons in KPI cards, no filter drawer (slicers are always visible), native charts instead of HTML charts so that selection cross-filters.
