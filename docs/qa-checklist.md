@@ -3,12 +3,11 @@
 | Check | Status |
 |---|---|
 | Phase 1 project opens / refreshes without errors | PASS (reported by user) |
-| Report JSON against Microsoft PBIR schemas | STATICALLY CHECKED, 81 files valid |
+| Report JSON against Microsoft PBIR schemas | STATICALLY CHECKED, 128 files valid |
 | Desktop visuals do not overlap, stay on canvas | STATICALLY CHECKED |
 | All five pages render | VISUALLY VERIFIED (user screenshots) |
 | HTML Content KPI strips | VISUALLY VERIFIED (user screenshot) |
 | Unfiltered KPI values match reference | PASS (user screenshots) |
-| Overview unfiltered totals match reference | PASS (user screenshot) |
 | Slicers and synced slicers | NOT TESTED |
 | Cross-filtering | NOT TESTED |
 | Mobile layout | NOT TESTED |
